@@ -53,6 +53,7 @@ npm run dev          # http://localhost:5173  （演示数据模式，无需后�
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS dandanyun DEFAULT CHARACTER SET utf8mb4;"
 
 # 2) 起后端（第一次带 DB_INIT_MODE=always 建表 + 灌演示数据，之后改成 never）
+#    也可以直接用脚本：tools\run-backend.ps1 -Init（首次）/ -Check（只检查环境）
 cd backend
 mvn -DskipTests package
 set DB_URL=jdbc:mysql://127.0.0.1:3306/dandanyun?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
