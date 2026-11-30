@@ -41,7 +41,38 @@ npm run dev          # http://localhost:5173  （演示数据模式，无需后�
 ```
 
 想连真实后端时，复制 `.env.example` 为 `.env.local`，把 `VITE_USE_MOCK` 改成 `false`，
-`npm run dev` 会通过 `vite.config.js` 里的代理把 `/api` 转发到 `http://127.0.0.1:8080`。
+`npm run dev` 会通过 `vite.config.js` 里的代理把 `/auth`、`/admin`、`/rider`、`/user`、`/upload`
+转发到 `http://127.0.0.1:8080`。
+
+## 二之一、连真实后端跑（数据落 MySQL，不是演示数据）
+
+需要：**JDK 25**、**Maven 3.9+**、**MySQL 8**（后端 `pom.xml` 要求 Java 25）。
+
+```bash
+# 1) 建库（只建空库，表和初始数据由后端启动时创建）
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS dandanyun DEFAULT CHARACTER SET utf8mb4;"
+
+# 2) 起后端（第一次带 DB_INIT_MODE=always 建表 + 灌演示数据，之后改成 never）
+cd backend
+mvn -DskipTests package
+set DB_URL=jdbc:mysql://127.0.0.1:3306/dandanyun?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+set DB_USERNAME=root
+set DB_PASSWORD=你的密码
+set DB_INIT_MODE=always
+java -jar target\dandanyun-server-0.0.1-SNAPSHOT.jar
+# 起来后 http://127.0.0.1:8080/health 应返回 UP
+
+# 3) 起前端（另一个窗口）
+cd frontend
+# .env.local 里 VITE_USE_MOCK=false 即可，代理会自动转发
+npm run dev            # http://localhost:5173
+```
+
+此时登录页**不再显示演示账号列表**（那是演示数据模式才有的），用数据库里的账号登录：
+`merchant / merchant1234`（商家）、`rider / rider1234`（骑手）、`customer / customer1234`（顾客）。
+
+**两种模式的区别**：`VITE_USE_MOCK=true` 时前端自带 1700 行演示数据、不需要后端；
+`false` 时所有请求都打到后端 MySQL。GitHub Pages 线上演示**必须**保持 `true`（纯静态托管没有后端）。
 
 打包：
 
@@ -75,6 +106,7 @@ VITE_USE_MOCK=true VITE_BASE=/diancanyun/ npm run build    # 演示版（CI 里�
 | 菜品管理（搜索 / 表格 / 图片上传 / 上下架 / 口味多选） | ✅ 已完成 |
 | 套餐管理（穿梭框选菜品 + 实时比价提示） | ✅ 已完成 |
 | 订单管理（状态机驱动流转 + 详情时间轴 + 导出 CSV） | ✅ 已完成 |
+| **后端联调（真实 MySQL）**：登录、菜品/分类/套餐/订单/骑手分页、工作台统计、店铺设置 | ✅ 已跑通（本地） |
 | 工作台图表（趋势双轴 / 状态环形 / 热销条形 + 导出 PNG） | ✅ 已完成 |
 | 骑手端（接单大厅抢单 / 我的配送 / 确认送达 / 上线下线） | ✅ 已完成 |
 | 顾客端外卖（选店铺 / 菜单 / 规格弹层 / 购物车起送价 / 收货地址 / 结算 / 订单跟踪含骑手电话） | ✅ 已完成 |

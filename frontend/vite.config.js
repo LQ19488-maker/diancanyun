@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       port: 5173,
-      // 开发时用代理绕开跨域；后端自带 /admin、/user 前缀，所以直接代理这两个
+      // 开发时用代理绕开跨域；后端自带 /auth、/admin、/rider、/user 前缀
       // 生产走 Nginx 同域反代（或后端已配好的 CORS）
       proxy: useMock
         ? {}
