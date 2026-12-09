@@ -1,3 +1,9 @@
+/**
+ * 表单校验规则（配合 useCrud / el-form 使用）
+ * 负责人：刘添祺
+ * 说明：把校验规则与页面分开，规则改动不影响页面结构。
+ */
+
 /** 分类表单校验 */
 export const categoryRules = {
   name: [

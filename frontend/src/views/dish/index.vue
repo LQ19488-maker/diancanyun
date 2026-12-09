@@ -213,6 +213,10 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：菜品管理（搜索、分页、图片上传、上下架、口味多选）。
+ * 关键逻辑：状态开关乐观更新 + 失败回滚；改分类会重新加载该分类下的口味选项。
+ */
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Plus, Search, RefreshLeft } from '@element-plus/icons-vue'

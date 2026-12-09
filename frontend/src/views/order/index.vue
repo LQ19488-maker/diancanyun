@@ -120,6 +120,11 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：商家端订单管理（列表 + 状态流转 + 导出 CSV）。
+ * 关键逻辑：状态标签页带角标 → useTable 分页查询 → forwardOf() 从状态机推导可执行动作
+ *           → openDetail() 打开详情抽屉；导出时按当前筛选条件分批拉取后生成 CSV。
+ */
 import { onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, RefreshLeft, Download } from '@element-plus/icons-vue'

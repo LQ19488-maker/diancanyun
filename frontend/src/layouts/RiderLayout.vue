@@ -42,6 +42,9 @@
  * 负责人：桂誉
  * 说明：骑手登录后进入，包含接单大厅、我的配送、我的（钱包与提现）。
  */
+/**
+ * 布局职责：骑手端外壳——顶部接单状态开关、底部三个 tab（接单大厅/我的配送/我的）、在途单红点。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'

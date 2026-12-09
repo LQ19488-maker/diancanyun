@@ -87,6 +87,9 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 布局职责：商家后台外壳——左侧菜单（由路由表生成）、顶栏（当前店铺/刷新/账号）、内容区。
+ */
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'

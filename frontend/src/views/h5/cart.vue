@@ -81,6 +81,10 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：购物车（数量增减、备注、金额小计、起送价校验）。
+ * 关键逻辑：金额全部来自 cart store 的 computed，未达起送价时“去下单”按钮置灰。
+ */
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'

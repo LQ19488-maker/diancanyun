@@ -112,6 +112,10 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：顾客端订单详情与配送跟踪。
+ * 关键逻辑：状态大图标 + 骑手卡（可拨号）+ 时间轴；未完结订单每 15 秒静默刷新一次。
+ */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

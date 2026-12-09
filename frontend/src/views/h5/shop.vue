@@ -71,6 +71,10 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：顾客端首页——选店铺（搜索、评分、起送价、配送费、配送时长）。
+ * 关键逻辑：点店铺 → cart.setShop() 记住当前店铺 → 跳菜单页；未接菜单或休息中的店给出提示。
+ */
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

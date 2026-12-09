@@ -172,6 +172,10 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：商家端骑手管理（账号增删改、上线/休息、启停用）。
+ * 关键逻辑：完成单量与在途单量由后端按真实订单统计；删除前会校验是否还有在途单。
+ */
 import { computed, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Search, RefreshLeft } from '@element-plus/icons-vue'

@@ -74,6 +74,10 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：顾客“我的”（个人信息、收货地址、优惠券、退出登录、我的订单）。
+ * 关键逻辑：只展示当前顾客自己的订单，卡片上显示店铺名与配送骑手。
+ */
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'

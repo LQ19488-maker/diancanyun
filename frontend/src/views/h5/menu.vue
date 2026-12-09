@@ -132,6 +132,11 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：顾客端菜单页（分类竖排 + 菜品列表 + 团购套餐分组）。
+ * 关键逻辑：/user/menu?shopId= 取菜单 → 有口味弹层选规格 → cart.add() 加入购物车
+ *           → 底部悬浮条实时显示件数、金额与“还差多少起送”。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

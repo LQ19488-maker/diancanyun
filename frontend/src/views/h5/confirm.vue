@@ -125,6 +125,11 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：确认订单（收货地址、店铺信息、备注、选券抵扣、金额明细、提交）。
+ * 关键逻辑：loadCoupons() 只列“当前店铺 + 当前金额”能用的券 → onSubmit() 组装 payload 调 /user/order。
+ * 说明：配送费不参与券抵扣；提交成功后清空购物车并跳到订单详情。
+ */
 import { onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

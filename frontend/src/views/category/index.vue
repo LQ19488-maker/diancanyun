@@ -125,6 +125,10 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：分类管理（菜品分类 / 套餐分类两个标签页）。
+ * 关键逻辑：切换标签页按 type 重查 → useCrud 管增删改 → 删除时后端会校验“分类下还有菜品”。
+ */
 import { computed, ref } from 'vue'
 import { Plus, Search, RefreshLeft, Dish } from '@element-plus/icons-vue'
 import PageHeader from '@/components/PageHeader.vue'

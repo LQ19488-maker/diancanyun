@@ -198,6 +198,10 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：套餐管理（套餐 = 若干菜品打包，按套餐价卖）。
+ * 关键逻辑：穿梭框选菜 → 实时算原价合计与差价并提示“省了多少/是否倒亏”。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Plus, Search, RefreshLeft } from '@element-plus/icons-vue'

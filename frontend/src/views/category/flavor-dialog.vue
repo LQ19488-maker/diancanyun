@@ -74,6 +74,10 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：分类的口味配置弹窗（如辣度、份量）。
+ * 关键逻辑：口味值用标签形式增删 → 保存时整体覆盖提交（后端先删后插，保证顺序一致）。
+ */
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Plus, Delete } from '@element-plus/icons-vue'

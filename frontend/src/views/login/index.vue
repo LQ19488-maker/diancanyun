@@ -56,6 +56,11 @@
  * 负责人：刘添祺
  * 说明：路由、状态管理、接口封装、通用组件与常量，三端共用，改动前先确认影响范围。
  */
+/**
+ * 页面职责：三类使用者共用的登录入口。
+ * 关键逻辑：点演示账号自动填表 → 调 api.auth.login → 写 token/资料 → 按 user.homePath 跳转。
+ * 说明：演示模式下登录页会列出账号清单，连真实后端时不显示。
+ */
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

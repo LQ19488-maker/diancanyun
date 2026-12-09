@@ -96,6 +96,10 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：订单详情抽屉（时间轴、顾客与配送、菜品明细、金额、流转按钮）。
+ * 关键逻辑：按 orderId 拉详情 → nextStatuses 过滤出商家能做的动作 → 操作后 emit('changed') 让列表刷新。
+ */
 import { computed, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '@/api'

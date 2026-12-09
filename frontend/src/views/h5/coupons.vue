@@ -78,6 +78,10 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：优惠券中心（领券）与我的券（可用 / 已使用 / 已过期）。
+ * 关键逻辑：领券后本地重新拉取列表；用券是在结算页选择，不在这里操作。
+ */
 import { onMounted, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import api from '@/api'

@@ -60,6 +60,10 @@
  * 负责人：桂誉
  * 说明：骑手登录后进入，包含接单大厅、我的配送、我的（钱包与提现）。
  */
+/**
+ * 页面职责：骑手“我的配送”（配送中 / 已送达两个标签页）。
+ * 关键逻辑：确认送达会二次确认 → 调 riderStore.finish() → 刷新统计与钱包。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { request } from '@/api/http'

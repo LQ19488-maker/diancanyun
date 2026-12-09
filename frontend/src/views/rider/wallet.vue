@@ -124,6 +124,10 @@
  * 负责人：桂誉
  * 说明：骑手登录后进入，包含接单大厅、我的配送、我的（钱包与提现）。
  */
+/**
+ * 页面职责：骑手“我的”——钱包余额、今日收入明细、提现与提现记录。
+ * 关键逻辑：收入口径 = 基础 5 元/单 + 当日天气补贴；提现校验 1 ≤ 金额 ≤ 余额。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { formatDateTime } from '@/utils/format'

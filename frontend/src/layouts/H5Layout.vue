@@ -41,6 +41,9 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 布局职责：顾客端外壳——顶部当前店铺、底部三个 tab（店铺/购物车/我的）、购物车件数角标。
+ */
 import { useRoute, useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { APP_NAME } from '@/constants/app'

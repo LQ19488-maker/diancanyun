@@ -89,6 +89,10 @@
  * 负责人：胡粤毫
  * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
  */
+/**
+ * 页面职责：收货地址管理（列表、新增、编辑、删除、设为默认）。
+ * 关键逻辑：带 ?select=1 参数时进入“选择模式”，点一下就选中并返回确认订单页。
+ */
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'

@@ -101,6 +101,11 @@
  * 负责人：桂誉
  * 说明：骑手登录后进入，包含接单大厅、我的配送、我的（钱包与提现）。
  */
+/**
+ * 页面职责：骑手接单大厅（天气与补贴、可抢订单）。
+ * 关键逻辑：天气卡展示当日天气与补贴单价 → 列表来自 /rider/tasks → 抢单成功后跳到“我的配送”。
+ * 说明：休息中时抢单按钮置灰，不允许接单。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

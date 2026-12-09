@@ -97,6 +97,11 @@
  * 负责人：刘添祺
  * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
  */
+/**
+ * 页面职责：商家工作台，展示指标卡与三张图表。
+ * 关键逻辑：overview() 拉统计 → buildCards 组装指标 → 三个 option 构造函数喂给 ChartCard。
+ * 数据来源：/admin/statistics/overview（只统计本店）。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Refresh } from '@element-plus/icons-vue'
