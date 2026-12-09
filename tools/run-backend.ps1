@@ -50,7 +50,15 @@ if ($jdk) { $env:PATH = (Join-Path $jdk 'bin') + ';' + (Split-Path $mvn -Parent)
 Write-Host ("JDK  : " + ($(if ($jdk) { $jdk } else { '未找到（需要 JDK 25）' })))
 Write-Host ("Maven: " + ($(if ($mvn) { $mvn } else { '未找到（需要 Maven 3.9+）' })))
 Write-Host ("jar  : " + ($(if (Test-Path $jar) { $jar } else { '尚未构建' })))
-if ($jdk) { & (Join-Path $jdk 'bin\java.exe') -version 2>&1 | Select-Object -First 1 | Write-Host }
+if ($jdk) {
+    # java -version 是往 stderr 输出的，在 $ErrorActionPreference='Stop' 下会被当成异常，这里单独兜住
+    try {
+        $ver = & (Join-Path $jdk 'bin\java.exe') -version 2>&1 | Select-Object -First 1
+        Write-Host ("java : " + $ver)
+    } catch {
+        Write-Host 'java : 版本读取被跳过（不影响启动）'
+    }
+}
 
 if ($Check) { return }
 if (-not $jdk) { throw '请先安装 JDK 25，或设置 JAVA_HOME' }

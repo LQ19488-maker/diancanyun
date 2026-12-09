@@ -54,6 +54,12 @@
 </template>
 
 <script setup>
+/**
+ * 点单云 · 外卖点餐配送平台
+ * 模块：骑手端（手机版网页）
+ * 负责人：桂誉
+ * 说明：骑手登录后进入，包含接单大厅、我的配送、我的（钱包与提现）。
+ */
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { request } from '@/api/http'

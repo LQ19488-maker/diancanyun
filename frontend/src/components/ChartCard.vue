@@ -31,6 +31,12 @@
 </template>
 
 <script setup>
+/**
+ * 点单云 · 外卖点餐配送平台
+ * 模块：公共基础（三类使用者共用）
+ * 负责人：刘添祺
+ * 说明：路由、状态管理、接口封装、通用组件与常量，三端共用，改动前先确认影响范围。
+ */
 import { computed, ref, watch } from 'vue'
 import { Download } from '@element-plus/icons-vue'
 import { useChart } from '@/composables/useChart'

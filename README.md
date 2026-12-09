@@ -19,15 +19,25 @@
 
 ```
 diancanyun/
-├── frontend/     前端（Vue3 + Vite + Element Plus + Axios）—— LTQ 负责
-├── backend/      后端（Java 25 + Spring Boot 4 + MySQL + JWT）—— 已接入
-├── docs/         接口契约、页面清单、图表（团队共用，谁都能改）
+├── frontend/     前端（Vue3 + Vite + Element Plus + Axios）
+├── backend/      后端（Java 25 + Spring Boot 4 + MySQL 8 + JWT）—— 已接入
+├── docs/         接口契约、页面清单、协作指引（团队共用）
 └── .github/      Pages 自动发布（只构建 frontend/）
 ```
 
+### 分工（代码里每个文件头部都有对应注释）
+
+| 模块 | 对应代码 | 负责人 |
+|---|---|---|
+| **商家端**（PC 后台） | `frontend/src/views/dashboard`、`order`、`category`、`dish`、`combo`、`riders`、`layouts/AdminLayout.vue` | 刘添祺 |
+| **骑手端**（手机版） | `frontend/src/views/rider/*`、`layouts/RiderLayout.vue` | 桂誉 |
+| **顾客端**（手机版） | `frontend/src/views/h5/*`、`layouts/H5Layout.vue` | 胡粤毫 |
+| 公共基础（三端共用） | `api/`（含 adapters、mock）、`stores/`、`composables/`、`components/`、`constants/`、`router/`、`utils/`、`styles/`、`views/login` | 刘添祺 |
+| 后端服务 | `backend/` | 胡粤毫、桂誉 |
+
 1. 前端代码**只能**放在 `frontend/`，后端代码**只能**放在 `backend/`，根目录只放 README / docs / 配置。
 2. `node_modules/`、`dist/`、`target/` **一律不入库**（已在 `.gitignore` 里）。
-3. 改前端的人不碰 `backend/`，改后端的人不碰 `frontend/`。
+3. 改自己模块的页面时，尽量不要动公共基础目录；公共部分要改先在群里说一声，因为它三端共用。
 4. 团队怎么加协作者、怎么开分支和 PR，见 **[`docs/协作指引.md`](docs/协作指引.md)**（照着点就行）。
 
 ---

@@ -35,6 +35,12 @@
 </template>
 
 <script setup>
+/**
+ * 点单云 · 外卖点餐配送平台
+ * 模块：顾客端（手机版外卖点餐）
+ * 负责人：胡粤毫
+ * 说明：顾客选店铺、点单、用券、下单与订单跟踪。
+ */
 import { useRoute, useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { APP_NAME } from '@/constants/app'

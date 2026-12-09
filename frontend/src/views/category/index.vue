@@ -119,6 +119,12 @@
 </template>
 
 <script setup>
+/**
+ * 点单云 · 外卖点餐配送平台
+ * 模块：商家端（PC 管理后台）
+ * 负责人：刘添祺
+ * 说明：商家登录后进入，只能看到自己店铺的分类、菜品、套餐、订单与骑手。
+ */
 import { computed, ref } from 'vue'
 import { Plus, Search, RefreshLeft, Dish } from '@element-plus/icons-vue'
 import PageHeader from '@/components/PageHeader.vue'
